@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ideaforge workspaces (your private profile, ledger, cache and pasted notes)
+ideaforge-data/
+ideaforge-demo/
+*.db
+
+# secrets and local tooling
+.env
+.env.*
+.impeccable/
+*.log
+node_modules/
+.DS_Store

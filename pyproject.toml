@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ideaforge"
+version = "0.1.0"
+description = "An evidence-first lab that tries to kill business ideas before you build them."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Undarmaa Munkhtulkhuur" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["business-ideas", "validation", "market-research", "llm", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Office/Business",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=2.0"]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/munhkuu/ideaforge"
+
+[project.scripts]
+ideaforge = "ideaforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ideaforge*"]
+
+[tool.setuptools.package-data]
+"ideaforge.demo" = ["profile.json", "paste/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B023"]

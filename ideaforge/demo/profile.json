@@ -1,0 +1,12 @@
+{
+  "name": "demo",
+  "country": "Portugal",
+  "city": "Porto",
+  "niche": "independent bike repair shops",
+  "budget": "300 EUR",
+  "hours_per_week": 6,
+  "skills": ["Python", "simple web apps", "bike mechanics (hobby)"],
+  "languages": ["Portuguese", "English"],
+  "constraints": ["no physical inventory", "no paid ads", "must run in 6 hours a week"],
+  "notes": "Made-up demo profile. Not a real person."
+}
