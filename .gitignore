@@ -1,15 +1,8 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-build/
-dist/
+# Rust build output
+/target/
+
+# leftover Python virtualenv from 0.1.0
 .venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
 
 # ideaforge workspaces (your private profile, ledger, cache and pasted notes)
 ideaforge-data/

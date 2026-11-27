@@ -27,22 +27,28 @@ ideaforge is a clean-room rewrite inspired by [rcgeorge23/business-idea-lab](htt
 
 ## Install
 
-Python 3.10 or newer.
+ideaforge is a single Rust binary. You need Rust 1.88 or newer ([rustup.rs](https://rustup.rs)).
+
+```bash
+cargo install --git https://github.com/munhkuu/ideaforge
+```
+
+Or build from a clone:
 
 ```bash
 git clone https://github.com/munhkuu/ideaforge.git
 cd ideaforge
-python3 -m venv .venv
-.venv/bin/pip install -e .                 # core: no dependencies
-.venv/bin/pip install -e ".[anthropic]"    # only if you use the Anthropic API backend
+cargo build --release          # binary at target/release/ideaforge
 ```
 
 Try the offline demo first:
 
 ```bash
-.venv/bin/ideaforge demo
+ideaforge demo
 # open ideaforge-demo/out/dashboard.html in a browser
 ```
+
+SQLite is compiled in, and HTTPS uses rustls, so there's nothing else to install. The demo profile and evidence are built into the binary.
 
 ## Usage
 
@@ -61,7 +67,7 @@ This creates `ideaforge-data/` in the current folder (or `$IDEAFORGE_HOME`) with
 | Backend | Set up | Default model |
 |---|---|---|
 | `claude-cli` (default) | Install [Claude Code](https://claude.com/claude-code) and log in. Uses your subscription's limits. Tools are switched off; the model only answers. | `sonnet` |
-| `anthropic` | `pip install -e ".[anthropic]"`, then `export ANTHROPIC_API_KEY=...` (or `ant auth login`). Server-side refusal fallback is on. | `claude-sonnet-5-5` |
+| `anthropic` | `export ANTHROPIC_API_KEY=...` (or log in with `ant auth login`). Plain HTTPS to the Messages API; server-side refusal fallback is on. | `claude-sonnet-5-5` |
 | `openai` | Set `openai_base_url` in `config.json` (e.g. `http://localhost:11434/v1` for Ollama) and `OPENAI_API_KEY` if your server needs one. | `gpt-4o-mini` |
 | `fake` | Nothing. Used by the tests and the demo. | |
 
@@ -114,12 +120,12 @@ profile ─► signals (a few searches) ─► generate ideas ─► per idea: r
           dashboard + briefs ◄── 7-day plan for the top idea ◄── verdict: alive / parked / killed
 ```
 
-The model only ever returns JSON. ideaforge validates it, drops citations to evidence that doesn't exist, applies the rules in `ideaforge/scoring.py` and writes the ledger itself. An idea is **alive** at 60+ points with cited demand and no open kill; **killed** when a kill criterion is backed by evidence (or, for constraint and budget kills, by your profile); **parked** otherwise.
+The model only ever returns JSON. ideaforge validates it, drops citations to evidence that doesn't exist, applies the rules in `src/scoring.rs` and writes the ledger itself. An idea is **alive** at 60+ points with cited demand and no open kill; **killed** when a kill criterion is backed by evidence (or, for constraint and budget kills, by your profile); **parked** otherwise.
 
 ## Results and limits, honestly
 
-- The tests (58, all offline with a fake model and fake search) and the demo show that the machinery works: scoring, checkpoints, resume, source failures, the guardrail, the reports. They don't show that the verdicts are *right*. That depends on the model and on the evidence you can get.
-- The `claude-cli` backend was smoke-tested with one real call. No full live run is included in this release, and no numbers about idea quality are claimed.
+- The tests (85, all offline with a fake model, fake search and a fake HTTP client) and the demo show that the machinery works: scoring, checkpoints, resume, source failures, the guardrail, the reports. They don't show that the verdicts are *right*. That depends on the model and on the evidence you can get.
+- The `claude-cli` backend was smoke-tested with one real `validate` run on a small model (no web sources, so the idea was parked, as it should be). No numbers about idea quality are claimed.
 - The model reads only titles and snippets from search results, not whole pages. Thin evidence gives thin scores; that's by design, but it means "parked" is common.
 - Evidence can be wrong, old or written to sell something. Check every cited link before you act.
 - Reddit and some engines block anonymous automated clients. Paste mode is the fallback for any market.

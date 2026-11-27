@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-11-28)
+
+Rewritten in Rust. Same features, commands, files and scoring rules as 0.1.0.
+
+- One self-contained binary: `cargo install --git https://github.com/munhkuu/ideaforge`. SQLite is bundled; HTTPS uses rustls. No Python needed.
+- The Anthropic backend talks to the Messages API over plain HTTPS (no SDK), with the same refusal fallback, and can use an `ant` CLI login when `ANTHROPIC_API_KEY` is unset.
+- The demo profile and evidence are compiled into the binary.
+- Workspaces from 0.1.0 (`config.json`, `profiles/`, `paste/`, `ledger.db`) keep working.
+- 85 offline tests (unit tests plus end-to-end tests of the binary); CI runs fmt, clippy and the demo.
+
 ## 0.1.0 (2026-11-27)
 
 First release.

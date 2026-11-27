@@ -14,4 +14,4 @@ labels: bug
 ideaforge ...
 ```
 
-**Version and backend**: `ideaforge --version`, backend (claude-cli / anthropic / openai), OS, Python version
+**Version and backend**: `ideaforge --version`, backend (claude-cli / anthropic / openai), OS, `rustc --version` if you built it yourself
