@@ -119,7 +119,7 @@ The model only ever returns JSON. ideaforge validates it, drops citations to evi
 ## Results and limits, honestly
 
 - The tests (58, all offline with a fake model and fake search) and the demo show that the machinery works: scoring, checkpoints, resume, source failures, the guardrail, the reports. They don't show that the verdicts are *right*. That depends on the model and on the evidence you can get.
-- No live run with a real model is included in this release, and no numbers about idea quality are claimed.
+- The `claude-cli` backend was smoke-tested with one real call. No full live run is included in this release, and no numbers about idea quality are claimed.
 - The model reads only titles and snippets from search results, not whole pages. Thin evidence gives thin scores; that's by design, but it means "parked" is common.
 - Evidence can be wrong, old or written to sell something. Check every cited link before you act.
 - Reddit and some engines block anonymous automated clients. Paste mode is the fallback for any market.
