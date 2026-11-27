@@ -1,6 +1,6 @@
 # Publishing ideaforge
 
-v0.1.0 (Python) is public at https://github.com/munhkuu/ideaforge. v0.2.0 (the Rust rewrite) is committed locally and **not pushed**. Run these yourself when you're ready:
+v0.1.0 (Python) is public at https://github.com/munhkuu/ideaforge. v0.2.0 (the Rust rewrite) was published on 2026-11-28 with:
 
 ```bash
 cd ~/Projects/ideaforge
